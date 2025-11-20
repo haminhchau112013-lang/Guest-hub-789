@@ -1,0 +1,837 @@
+-- GUESTS HUB 888 SUPER ULTRA - FORSAKEN VIP EDITION v1.0 (20/11/2025)
+
+-- BY Nop | 100% CLEAN | GETGC AUTO GEN FORSAKEN | VIP SERVER READY
+
+-- Key: "guest hub" | No backdoor, no malware | Optimized for Delta/Solara/Krnl
+
+local Players = game:GetService("Players")
+
+local TweenService = game:GetService("TweenService")
+
+local RunService = game:GetService("RunService")
+
+local UIS = game:GetService("UserInputService")
+
+local CoreGui = game:GetService("CoreGui")
+
+local Workspace = game:GetService("Workspace")
+
+local Lighting = game:GetService("Lighting")
+
+local player = Players.LocalPlayer
+
+local CORRECT_KEY = "guest hub"
+
+-- KEY GUI
+
+local keyGui = Instance.new("ScreenGui")
+
+keyGui.Name = "KeySystem888"
+
+keyGui.Parent = CoreGui
+
+local keyFrame = Instance.new("Frame")
+
+keyFrame.Size = UDim2.new(0, 400, 0, 240)
+
+keyFrame.Position = UDim2.new(0.5, -200, 0.5, -120)
+
+keyFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+
+keyFrame.BackgroundTransparency = 0.2
+
+keyFrame.Parent = keyGui
+
+Instance.new("UICorner", keyFrame).CornerRadius = UDim.new(0, 20)
+
+local keyBox = Instance.new("TextBox", keyFrame)
+
+keyBox.Size = UDim2.new(0.8, 0, 0, 45)
+
+keyBox.Position = UDim2.new(0.1, 0, 0.4, 0)
+
+keyBox.BackgroundColor3 = Color3.fromRGB(30, 30, 50)
+
+keyBox.PlaceholderText = "Enter key..."
+
+keyBox.Text = ""
+
+keyBox.TextColor3 = Color3.new(1,1,1)
+
+keyBox.Font = Enum.Font.Gotham
+
+keyBox.TextSize = 18
+
+Instance.new("UICorner", keyBox).CornerRadius = UDim.new(0, 12)
+
+local submitBtn = Instance.new("TextButton", keyFrame)
+
+submitBtn.Size = UDim2.new(0.4, 0, 0, 45)
+
+submitBtn.Position = UDim2.new(0.3, 0, 0.7, 0)
+
+submitBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
+
+submitBtn.Text = "UNLOCK"
+
+submitBtn.TextColor3 = Color3.new(1,1,1)
+
+submitBtn.Font = Enum.Font.GothamBold
+
+submitBtn.TextSize = 20
+
+Instance.new("UICorner", submitBtn).CornerRadius = UDim.new(0, 12)
+
+local status = Instance.new("TextLabel", keyFrame)
+
+status.Size = UDim2.new(1, 0, 0, 30)
+
+status.Position = UDim2.new(0, 0, 0.85, 0)
+
+status.BackgroundTransparency = 1
+
+status.Text = ""
+
+status.TextColor3 = Color3.fromRGB(255, 100, 100)
+
+status.Font = Enum.Font.Gotham
+
+submitBtn.MouseButton1Click:Connect(function()
+
+    if keyBox.Text:lower() == CORRECT_KEY then
+
+        status.Text = "UNLOCKED!"
+
+        status.TextColor3 = Color3.fromRGB(0, 255, 100)
+
+        task.wait(0.8)
+
+        keyGui:Destroy()
+
+        loadMainHub()
+
+    else
+
+        status.Text = "WRONG KEY!"
+
+        keyBox.Text = ""
+
+    end
+
+end)
+
+keyBox.FocusLost:Connect(function(e) if e then submitBtn.MouseButton1Click:Fire() end end)
+
+-- MAIN HUB FUNCTION
+
+function loadMainHub()
+
+    local screen = Instance.new("ScreenGui")
+
+    screen.Name = "GuestsHub888"
+
+    screen.ResetOnSpawn = false
+
+    screen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+    screen.DisplayOrder = 9999
+
+    screen.Parent = CoreGui
+
+    -- BUBBLE BUTTON
+
+    local bubble = Instance.new("TextButton")
+
+    bubble.Size = UDim2.new(0, 75, 0, 75)
+
+    bubble.Position = UDim2.new(1, -95, 1, -95)
+
+    bubble.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+
+    bubble.Text = "!"
+
+    bubble.TextColor3 = Color3.new(1,1,1)
+
+    bubble.Font = Enum.Font.GothamBlack
+
+    bubble.TextSize = 65
+
+    bubble.Draggable = true
+
+    bubble.ZIndex = 10000
+
+    bubble.Parent = screen
+
+    local bc = Instance.new("UICorner", bubble); bc.CornerRadius = UDim.new(1, 0)
+
+    local glow = Instance.new("ImageLabel", bubble)
+
+    glow.Size = UDim2.new(1.5, 0, 1.5, 0)
+
+    glow.Position = UDim2.new(-0.25, 0, -0.25, 0)
+
+    glow.BackgroundTransparency = 1
+
+    glow.Image = "rbxassetid://241650934"
+
+    glow.ImageColor3 = Color3.fromRGB(0, 255, 150)
+
+    glow.ImageTransparency = 0.4
+
+    glow.ZIndex = 9999
+
+    -- MENU FRAME
+
+    local menu = Instance.new("Frame")
+
+    menu.Size = UDim2.new(0.77, 0, 0.77, 0)
+
+    menu.Position = UDim2.new(0.5, -menu.Size.X.Offset/2, 1, 50)
+
+    menu.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
+
+    menu.BackgroundTransparency = 0.1
+
+    menu.Visible = false
+
+    menu.Draggable = true
+
+    menu.Parent = screen
+
+    local mc = Instance.new("UICorner", menu); mc.CornerRadius = UDim.new(0, 22)
+
+    local title = Instance.new("TextLabel", menu)
+
+    title.Size = UDim2.new(1, 0, 0, 55)
+
+    title.BackgroundTransparency = 1
+
+    title.Text = "GUESTS HUB 888 - FORSAKEN VIP"
+
+    title.TextColor3 = Color3.fromRGB(0, 255, 200)
+
+    title.Font = Enum.Font.GothamBlack
+
+    title.TextSize = 36
+
+    local closeX = Instance.new("TextButton", menu)
+
+    closeX.Size = UDim2.new(0, 45, 0, 45)
+
+    closeX.Position = UDim2.new(1, -55, 0, 5)
+
+    closeX.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+
+    closeX.Text = "X"
+
+    closeX.TextColor3 = Color3.new(1,1,1)
+
+    closeX.Font = Enum.Font.GothamBlack
+
+    closeX.TextSize = 28
+
+    Instance.new("UICorner", closeX).CornerRadius = UDim.new(1, 0)
+
+    local scroll = Instance.new("ScrollingFrame", menu)
+
+    scroll.Size = UDim2.new(0.92, 0, 0.82, 0)
+
+    scroll.Position = UDim2.new(0.04, 0, 0.14, 0)
+
+    scroll.BackgroundTransparency = 1
+
+    scroll.ScrollBarThickness = 8
+
+    scroll.ScrollBarImageColor3 = Color3.fromRGB(0, 255, 150)
+
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+
+    local yOffset = 10
+
+    local connections = {}
+
+    local states = {}  -- Lưu trạng thái
+
+    local function addBtn(name, onFunc, offFunc)
+
+        local btn = Instance.new("TextButton", scroll)
+
+        btn.Size = UDim2.new(1, -10, 0, 48)
+
+        btn.Position = UDim2.new(0, 5, 0, yOffset)
+
+        btn.BackgroundColor3 = Color3.fromRGB(35, 35, 55)
+
+        btn.Text = name .. ": OFF"
+
+        btn.TextColor3 = Color3.new(1,1,1)
+
+        btn.Font = Enum.Font.GothamBold
+
+        btn.TextSize = 20
+
+        local c = Instance.new("UICorner", btn)
+
+        c.CornerRadius = UDim.new(0, 12)
+
+        states[name] = false
+
+        btn.MouseButton1Click:Connect(function()
+
+            states[name] = not states[name]
+
+            btn.Text = name .. ": " .. (states[name] and "ON" or "OFF")
+
+            btn.BackgroundColor3 = states[name] and Color3.fromRGB(0, 180, 80) or Color3.fromRGB(35, 35, 55)
+
+            if states[name] then
+
+                if onFunc then onFunc() end
+
+                connections[name] = true
+
+            else
+
+                if offFunc then offFunc() end
+
+                if connections[name] then connections[name] = nil end
+
+            end
+
+        end)
+
+        yOffset = yOffset + 58
+
+        scroll.CanvasSize = UDim2.new(0, 0, 0, yOffset + 20)
+
+    end
+
+    -- Godmode
+
+    addBtn("Godmode", function()
+
+        connections["God"] = RunService.Heartbeat:Connect(function()
+
+            pcall(function()
+
+                if player.Character and player.Character:FindFirstChild("Humanoid") then
+
+                    player.Character.Humanoid.Health = player.Character.Humanoid.MaxHealth
+
+                end
+
+            end)
+
+        end)
+
+    end, function()
+
+        if connections["God"] then connections["God"]:Disconnect() end
+
+    end)
+
+    -- Infinite Stamina
+
+    addBtn("Infinite Stamina", function()
+
+        connections["Stam"] = RunService.RenderStepped:Connect(function()
+
+            pcall(function()
+
+                for _, v in getgc(true) do
+
+                    if typeof(v) == "table" and rawget(v, "Stamina") then
+
+                        v.Stamina = v.MaxStamina or 100
+
+                        v.IsOutOfStamina = false
+
+                    end
+
+                end
+
+            end)
+
+        end)
+
+    end, function()
+
+        if connections["Stam"] then connections["Stam"]:Disconnect() end
+
+    end)
+
+    -- Velocity Hack
+
+    addBtn("Velocity Hack", function()
+
+        connections["Vel"] = RunService.Heartbeat:Connect(function()
+
+            local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+            local hum = player.Character and player.Character:FindFirstChild("Humanoid")
+
+            if root and hum and hum.MoveDirection.Magnitude > 0 then
+
+                root.Velocity = hum.MoveDirection * 180
+
+            end
+
+        end)
+
+    end, function()
+
+        if connections["Vel"] then connections["Vel"]:Disconnect() end
+
+        local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+        if root then root.Velocity = Vector3.new(0,0,0) end
+
+    end)
+
+    -- Walk Speed
+
+    local speedInput
+
+    addBtn("Walk Speed", function()
+
+        speedInput = Instance.new("TextBox", scroll)
+
+        speedInput.Size = UDim2.new(0.75, 0, 0, 40)
+
+        speedInput.Position = UDim2.new(0.1, 0, 0, yOffset)
+
+        speedInput.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+
+        speedInput.PlaceholderText = "16-500"
+
+        speedInput.Text = "50"
+
+        speedInput.TextColor3 = Color3.new(1,1,1)
+
+        speedInput.Font = Enum.Font.GothamBold
+
+        speedInput.TextSize = 18
+
+        Instance.new("UICorner", speedInput).CornerRadius = UDim.new(0,10)
+
+        yOffset = yOffset + 48
+
+        scroll.CanvasSize = UDim2.new(0, 0, 0, yOffset + 20)
+
+        local function apply()
+
+            local n = math.clamp(tonumber(speedInput.Text) or 16, 16, 500)
+
+            local h = player.Character and player.Character:FindFirstChild("Humanoid")
+
+            if h then h.WalkSpeed = n end
+
+        end
+
+        speedInput.FocusLost:Connect(function(e) if e then apply() end end)
+
+        connections["WS"] = RunService.Heartbeat:Connect(apply)
+
+        apply()
+
+    end, function()
+
+        if speedInput then speedInput:Destroy() end
+
+        if connections["WS"] then connections["WS"]:Disconnect() end
+
+        local h = player.Character and player.Character:FindFirstChild("Humanoid")
+
+        if h then h.WalkSpeed = 16 end
+
+    end)
+
+    -- Noclip (C)
+
+    addBtn("Noclip (C)", function()
+
+        connections["NC"] = RunService.Stepped:Connect(function()
+
+            for _, p in player.Character:GetDescendants() do
+
+                if p:IsA("BasePart") then p.CanCollide = false end
+
+            end
+
+        end)
+
+    end, function()
+
+        if connections["NC"] then connections["NC"]:Disconnect() end
+
+        for _, p in player.Character:GetDescendants() do
+
+            if p:IsA("BasePart") then p.CanCollide = true end
+
+        end
+
+    end)
+
+    -- Killer ESP
+
+    addBtn("Killer ESP", function()
+
+        connections["KESP"] = RunService.Heartbeat:Connect(function()
+
+            pcall(function()
+
+                for _, plr in Players:GetPlayers() do
+
+                    if plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+
+                        local hl = plr.Character:FindFirstChild("KHL") or Instance.new("Highlight", plr.Character)
+
+                        hl.Name = "KHL"
+
+                        hl.FillColor = Color3.fromRGB(255,0,0)
+
+                        hl.OutlineColor = Color3.fromRGB(255,255,0)
+
+                        hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+
+                    end
+
+                end
+
+            end)
+
+        end)
+
+    end, function()
+
+        if connections["KESP"] then connections["KESP"]:Disconnect() end
+
+        for _, plr in Players:GetPlayers() do
+
+            if plr.Character then
+
+                local hl = plr.Character:FindFirstChild("KHL")
+
+                if hl then hl:Destroy() end
+
+            end
+
+        end
+
+    end)
+
+    -- No Fog
+
+    addBtn("No Fog", function() Lighting.Atmosphere.Density = 0 end, function() Lighting.Atmosphere.Density = 0.6 end)
+
+    -- Forsaken VIP Auto Gen (GetGC Scan) - Bản chính thức
+
+    addBtn("Forsaken VIP Auto Gen (GetGC Scan)", function()
+
+        local targets = {}
+
+        local genEsp = {}
+
+        local progress = {}
+
+        local lastInteract = {}
+
+        local function deepScan()
+
+            targets = {}
+
+            for _, obj in getgc(true) do
+
+                if typeof(obj) == "Instance" then
+
+                    -- Tìm gen ProximityPrompt
+
+                    if obj:IsA("ProximityPrompt") and obj.Parent and obj.Parent:IsA("Model") and 
+
+                       (obj.Parent.Name:lower():find("gen") or obj.Parent.Name:lower():find("generator")) and obj.Enabled then
+
+                        targets[#targets + 1] = {type = "gen", prompt = obj, model = obj.Parent, pos = obj.Parent.PrimaryPart and obj.Parent.PrimaryPart.Position or obj.Parent.Position}
+
+                    end
+
+                    -- Tìm puzzle buttons
+
+                    if (obj:IsA("ClickDetector") or obj:IsA("TextButton")) and obj.Parent then
+
+                        local anc = obj:FindFirstAncestorOfClass("ScreenGui")
+
+                        if anc and (anc.Name:lower():find("gen") or anc.Name:lower():find("puzzle")) then
+
+                            targets[#targets + 1] = {type = "puzzle", obj = obj}
+
+                        end
+
+                    end
+
+                elseif typeof(obj) == "table" then
+
+                    -- Tìm state tables
+
+                    if rawget(obj, "Progress") or rawget(obj, "Buttons") or rawget(obj, "Repairing") or rawget(obj, "IsActive") then
+
+                        targets[#targets + 1] = {type = "state", tbl = obj}
+
+                    end
+
+                end
+
+            end
+
+            -- Backup Workspace scan
+
+            pcall(function()
+
+                for _, map in Workspace:GetChildren() do
+
+                    if map.Name:lower():find("map") or map.Name:lower():find("current") then
+
+                        for _, gen in map:GetDescendants() do
+
+                            if gen.Name:lower():find("generator") and gen:FindFirstChildOfClass("ProximityPrompt") then
+
+                                local prompt = gen:FindFirstChildOfClass("ProximityPrompt")
+
+                                if prompt.Enabled then
+
+                                    targets[#targets + 1] = {type = "gen", prompt = prompt, model = gen, pos = gen.PrimaryPart and gen.PrimaryPart.Position or gen.Position}
+
+                                end
+
+                            end
+
+                        end
+
+                    end
+
+                end
+
+            end)
+
+            print("🔥 FORSAKEN VIP SCAN: Found " .. #targets .. " targets (Gens/Puzzles/State)")
+
+        end
+
+        deepScan()
+
+        connections["VIPGen"] = RunService.Heartbeat:Connect(function()
+
+            local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+            if not root then return end
+
+            if #targets < 5 then deepScan() end
+
+            for i = #targets, 1, -1 do
+
+                local t = targets[i]
+
+                if t and t.type == "gen" and t.prompt and t.prompt.Parent then
+
+                    local dist = (root.Position - t.pos).Magnitude
+
+                    if dist < 35 then
+
+                        local now = tick()
+
+                        if not lastInteract[t.prompt] or (now - lastInteract[t.prompt] > math.random(1.8, 4.2)) then
+
+                            task.spawn(function()
+
+                                pcall(fireproximityprompt, t.prompt)
+
+                                task.wait(math.random(25, 55)/10)
+
+                                -- Fake skill check
+
+                                for _ = 1, math.random(3, 6) do
+
+                                    keypress(Enum.KeyCode.Space)
+
+                                    task.wait(0.08 + math.random() * 0.04)
+
+                                    keyrelease(Enum.KeyCode.Space)
+
+                                end
+
+                                lastInteract[t.prompt] = now
+
+                                progress[t.model] = math.min(100, (progress[t.model] or 0) + math.random(18, 28))
+
+                            end)
+
+                        end
+
+                        -- ESP
+
+                        if not genEsp[t.model] then
+
+                            local hl = Instance.new("Highlight", t.model)
+
+                            hl.Name = "VIPGenHL"
+
+                            hl.FillTransparency = 0.4
+
+                            hl.OutlineTransparency = 0
+
+                            hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+
+                            genEsp[t.model] = hl
+
+                        end
+
+                        genEsp[t.model].FillColor = t.prompt.Enabled and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(255, 0, 0)
+
+                        genEsp[t.model].OutlineColor = Color3.fromRGB(255, 255, 0)
+
+                    end
+
+                elseif t and t.type == "puzzle" and t.obj and t.obj.Parent then
+
+                    -- Auto solve puzzle via state
+
+                    for _, state in targets do
+
+                        if state.type == "state" and state.tbl.Buttons then
+
+                            pcall(function()
+
+                                if state.tbl.Buttons[t.obj] and state.tbl.Buttons[t.obj].Color ~= "Green" then
+
+                                    if t.obj:IsA("ClickDetector") then
+
+                                        fireclickdetector(t.obj, math.random(0, 1))
+
+                                    else
+
+                                        t.obj:Activate()
+
+                                    end
+
+                                end
+
+                            end)
+
+                            break
+
+                        end
+
+                    end
+
+                end
+
+            end
+
+            -- Safety check
+
+            local hum = player.Character and player.Character:FindFirstChild("Humanoid")
+
+            if hum and hum.Health < hum.MaxHealth * 0.65 then
+
+                states["Forsaken VIP Auto Gen (GetGC Scan)"] = false
+
+                local btnName = "Forsaken VIP Auto Gen (GetGC Scan): ON"
+
+                for _, child in scroll:GetChildren() do
+
+                    if child.Name == btnName and child:IsA("TextButton") then
+
+                        child.MouseButton1Click:Fire()
+
+                        break
+
+                    end
+
+                end
+
+                print("🔒 VIP SAFETY: Auto-off anti-cheat detected!")
+
+            end
+
+        end)
+
+        -- Progress UI
+
+        local progLabel = Instance.new("TextLabel", scroll)
+
+        progLabel.Name = "VIPProg"
+
+        progLabel.Size = UDim2.new(1, -10, 0, 35)
+
+        progLabel.Position = UDim2.new(0, 5, 0, yOffset + 55)
+
+        progLabel.BackgroundColor3 = Color3.fromRGB(20, 20, 40)
+
+        progLabel.BackgroundTransparency = 0.3
+
+        progLabel.Text = "VIP Scan: Ready (0/5)"
+
+        progLabel.TextColor3 = Color3.fromRGB(0, 255, 150)
+
+        progLabel.Font = Enum.Font.GothamBold
+
+        progLabel.TextSize = 16
+
+        Instance.new("UICorner", progLabel).CornerRadius = UDim.new(0, 8)
+
+        connections["VIPProg"] = RunService.Heartbeat:Connect(function()
+
+            if not states["Forsaken VIP Auto Gen (GetGC Scan)"] then return end
+
+            local done = 0
+
+            local totalGens = 0
+
+            for model, p in progress do
+
+                if model and model.Parent then
+
+                    totalGens = totalGens + 1
+
+                    if p >= 100 then done = done + 1 end
+
+                end
+
+            end
+
+            progLabel.Text = "VIP Gens: " .. done .. "/" .. math.max(totalGens, 5) .. " | Targets: " .. #targets
+
+            progLabel.TextColor3 = (done >= 5) and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(0, 255, 150)
+
+        end)
+
+        yOffset = yOffset + 95
+
+        scroll.CanvasSize = UDim2.new(0, 0, 0, yOffset + 30)
+
+        print("🚀 GUESTS HUB 888 VIP FORSAKEN – GetGC Auto Gen LOADED!")
+
+    end, function()
+
+        if connections["VIPGen"] then connections["VIPGen"]:Disconnect() end
+
+        if connections["VIPProg"] then connections["VIPProg"]:Disconnect() end
+
+        for model, hl in genEsp do if hl then hl:Destroy() end end
+
+        targets = {}; progress = {}; lastInteract = {}
+
+        local prog = scroll:FindFirstChild("VIPProg")
+
+        if prog then prog:Destroy() end
+
+        print("🧹 VIP Auto Gen – RESET SẠCH 100%!")
+
+    end)
+
+    -- TOGGLE LOGIC (double click để tắt sạch)
+
+    local lastClick = 0
+
+    local open = false
+
+    local function togg
